@@ -1,0 +1,63 @@
+{
+  "incoming_text": {
+    "type": "message",
+    "isIncoming": true,
+    "waId": "919876543210",
+    "text": {
+      "body": "What is my attendance?"
+    },
+    "timestamp": "1714636800"
+  },
+  "outgoing_message": {
+    "type": "message",
+    "isIncoming": false,
+    "waId": "919876543210",
+    "text": {
+      "body": "Your attendance is 85%."
+    },
+    "timestamp": "1714636860"
+  },
+  "voice_message": {
+    "type": "message",
+    "isIncoming": true,
+    "waId": "919876543210",
+    "audio": {
+      "id": "audio_abc123",
+      "url": "https://example.com/audio/abc123.ogg"
+    },
+    "timestamp": "1714636900"
+  },
+  "no_text_body": {
+    "type": "message",
+    "isIncoming": true,
+    "waId": "919876543210",
+    "timestamp": "1714636950"
+  },
+  "teacher_text": {
+    "type": "message",
+    "isIncoming": true,
+    "waId": "919876543210",
+    "text": {
+      "body": "Show me attendance for MATH-101 today"
+    },
+    "timestamp": "1746000000"
+  },
+  "student_audio": {
+    "type": "message",
+    "isIncoming": true,
+    "waId": "919123456789",
+    "audio": {
+      "id": "audio_xyz789",
+      "url": "https://example.com/audio/xyz789.ogg"
+    },
+    "timestamp": "1746000060"
+  },
+  "missing_waid": {
+    "type": "message",
+    "isIncoming": true,
+    "text": {
+      "body": "Hello, I have a question"
+    },
+    "timestamp": "1746000120"
+  }
+}

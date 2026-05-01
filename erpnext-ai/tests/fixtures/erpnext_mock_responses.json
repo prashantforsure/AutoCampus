@@ -1,0 +1,70 @@
+{
+  "attendance_list": {
+    "data": [
+      {
+        "name": "ATT-2024-00001",
+        "student": "EDU-STU-00001",
+        "course": "MATH-101",
+        "date": "2024-05-01",
+        "status": "Present"
+      },
+      {
+        "name": "ATT-2024-00002",
+        "student": "EDU-STU-00001",
+        "course": "MATH-101",
+        "date": "2024-05-02",
+        "status": "Absent"
+      }
+    ]
+  },
+  "assessment_result": {
+    "data": {
+      "name": "ASS-RES-00001",
+      "student": "EDU-STU-00001",
+      "assessment_plan": "MID-TERM-2024",
+      "total_score": 78.5,
+      "grade": "B+"
+    }
+  },
+  "fee_status": {
+    "data": [
+      {
+        "name": "FEE-2024-00001",
+        "student": "EDU-STU-00001",
+        "outstanding_amount": 5000.0,
+        "due_date": "2024-05-31",
+        "status": "Unpaid"
+      }
+    ]
+  },
+  "course_schedule": {
+    "data": [
+      {
+        "name": "CS-2024-00001",
+        "course": "MATH-101",
+        "instructor": "EMP-00001",
+        "from_time": "09:00:00",
+        "to_time": "10:00:00",
+        "day_of_week": "Monday"
+      }
+    ]
+  },
+  "submit_marks_response": {
+    "data": {
+      "name": "ASS-RES-00002",
+      "student": "EDU-STU-00002",
+      "assessment_plan": "QUIZ-1",
+      "total_score": 92.0,
+      "docstatus": 1
+    }
+  },
+  "instructor_list": {
+    "data": [
+      {
+        "name": "EMP-00001",
+        "employee_name": "Jane Smith",
+        "department": "Mathematics"
+      }
+    ]
+  }
+}
