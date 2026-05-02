@@ -1,21 +1,26 @@
-from datetime import datetime
-from enum import StrEnum
-from typing import Any
+from datetime import datetime, timezone
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-
-class UserRole(StrEnum):
-    TEACHER = "teacher"
-    STUDENT = "student"
-    ADMIN = "admin"
-    UNKNOWN = "unknown"
+from app.middleware.auth import UserContext
 
 
-class ConversationState(BaseModel):
-    phone: str
-    role: UserRole = UserRole.UNKNOWN
-    erpnext_user_id: str | None = None
-    context: dict[str, Any] = Field(default_factory=dict)
-    last_active: datetime = Field(default_factory=datetime.utcnow)
-    message_count: int = 0
+class ConversationMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+    timestamp: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc)
+    )
+
+
+class AgentContext(BaseModel):
+    user_context: UserContext
+    conversation_history: list[ConversationMessage] = Field(default_factory=list)
+    current_intent: str | None = None
+
+
+class AgentResponse(BaseModel):
+    reply_text: str
+    action_taken: str
+    data_retrieved: dict[str, Any] | None = None

@@ -63,6 +63,52 @@ WATI POSTs to `/webhook/wati` for every incoming WhatsApp event.
 
 Validated via `x-wati-token` header (constant-time comparison).
 
+## Audio / Voice Pipeline
+
+WhatsApp voice notes arrive on the webhook as `audio` message type with a `media_url`.
+
+### Download
+
+`VoiceTranscriptionService._download()` fetches the file from the WATI CDN URL:
+
+```
+GET {media_url}
+Authorization: Bearer {WATI_API_TOKEN}
+```
+
+Timeout: 30 s. Supported MIME types: `audio/ogg`, `audio/mpeg`, `audio/mp4`,
+`audio/wav`, `audio/webm`, `audio/x-m4a`, `audio/aac`.
+Any other `content-type` raises `ValueError` and the message falls back to a
+`[voice message - transcription pending]` placeholder in the webhook handler.
+
+### Transcription backend
+
+**Anthropic Messages API** does not currently support audio input; the primary
+transcription backend is **OpenAI Whisper** (`whisper-1`).
+
+```
+POST https://api.openai.com/v1/audio/transcriptions
+Authorization: Bearer {OPENAI_API_KEY}
+Content-Type: multipart/form-data
+
+model=whisper-1
+file=<audio bytes>
+```
+
+The `OPENAI_API_KEY` environment variable must be set; if it is absent the
+service raises `RuntimeError` at transcription time and the webhook returns the
+placeholder text rather than crashing.
+
+### Error handling summary
+
+| Failure | Behaviour |
+|---|---|
+| Download timeout | `httpx.TimeoutException` propagates; webhook logs and uses placeholder |
+| HTTP 4xx/5xx on download | `httpx.HTTPStatusError` propagates; webhook uses placeholder |
+| Unsupported MIME type | `ValueError`; webhook uses placeholder |
+| Whisper quota / API error | `openai.OpenAIError` propagates; webhook uses placeholder |
+| Empty transcription returned | `ValueError`; webhook uses placeholder |
+
 ## Known Issues / TODOs
 
 - All ERPNext endpoint paths above are based on the ERPNext Education Module schema.

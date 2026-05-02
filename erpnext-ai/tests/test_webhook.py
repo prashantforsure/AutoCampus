@@ -50,7 +50,6 @@ async def test_valid_signature_text_queued(
         phone="919876543210",
         message_type="text",
         text="Show me attendance for MATH-101 today",
-        media_url=None,
     )
 
 

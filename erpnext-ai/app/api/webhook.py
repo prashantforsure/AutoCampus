@@ -1,3 +1,4 @@
+import json
 import logging
 from typing import Any, Literal
 
@@ -88,8 +89,8 @@ async def wati_webhook(request: Request) -> dict[str, str]:
         msg = IncomingMessage.model_validate(raw)
     except ValidationError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=exc.errors(include_url=False),
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=json.loads(exc.json(include_url=False)),
         ) from exc
 
     # ── 4. Audio: attempt transcription stub ────────────────────────────────
@@ -109,7 +110,6 @@ async def wati_webhook(request: Request) -> dict[str, str]:
         phone=msg.phone,
         message_type=msg.message_type,
         text=msg.text_body,
-        media_url=msg.media_url,
     )
     logger.info("message_enqueued", extra={"message_type": msg.message_type})
     return {"status": "queued"}

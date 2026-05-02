@@ -11,6 +11,9 @@ class Settings(BaseSettings):
     # Anthropic
     anthropic_api_key: str
 
+    # OpenAI (required for voice transcription via Whisper)
+    openai_api_key: str = ""
+
     # ERPNext
     erpnext_base_url: str
     erpnext_api_key: str
